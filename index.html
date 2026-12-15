@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DevOps Lab</title>
+  <link rel="stylesheet" href="css/style.css?v=3">
+</head>
+<body>
+  <header class="topbar">
+    <button class="icon-btn menu-btn" id="menuBtn" aria-label="Toggle lesson list">☰</button>
+    <a class="brand" href="#/">DevOps Lab</a>
+    <div class="topbar-progress" title="Exercises completed">
+      <div class="bar"><span id="overallBar"></span></div>
+      <span id="overallText">0%</span>
+    </div>
+    <a class="icon-btn" id="progressBtn" href="#/progress" title="My progress: export or import" aria-label="My progress">⇅</a>
+    <button class="icon-btn" id="themeBtn" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <div class="layout">
+    <nav class="sidebar" id="sidebar" aria-label="Lessons"></nav>
+    <main class="content" id="content" tabindex="-1"></main>
+  </div>
+
+  <script src="vendor/js-yaml.min.js"></script>
+  <script src="js/core.js?v=4"></script>
+  <script src="js/content-bash.js?v=4"></script>
+  <script src="js/content-yaml.js?v=4"></script>
+  <script src="js/content-actions.js?v=4"></script>
+  <script src="js/ui.js?v=4"></script>
+</body>
+</html>

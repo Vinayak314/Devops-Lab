@@ -70,6 +70,7 @@
     if (parts[0] === 'm' && parts.length >= 3) return { page: 'lesson', mod: parts[1], lesson: parts[2] };
     if (parts[0] === 'playground') return { page: 'playground' };
     if (parts[0] === 'progress') return { page: 'progress' };
+    if (parts[0] === 'review') return { page: 'review' };
     return { page: 'home' };
   }
   const lessonHref = (l) => `#/m/${l.module.id}/${l.id}`;
@@ -116,6 +117,7 @@
       else renderHome(main);
     } else if (r.page === 'playground') renderPlayground(main);
     else if (r.page === 'progress') renderProgress(main);
+    else if (r.page === 'review') renderReview(main);
     else renderHome(main);
     renderSidebar();
     window.scrollTo(0, 0);
@@ -1114,7 +1116,7 @@
     upd();
   }
 
-  /* ================= progress: export, import, review ================= */
+  /* ================= progress: export, and a review page ================= */
   const KIND_LABEL = { quiz: 'Quiz', command: 'Terminal', code: 'Code' };
 
   // A table of every exercise, from export-shaped data (yours, or a file someone sent you).
@@ -1168,15 +1170,13 @@
     const mine = store.exportData();
     main.appendChild(
       el(`<section class="hero"><h1>My progress</h1>
-        <p>Everything you do is saved in this browser. Export it as <code>progress.json</code> to hand in your work to whoever assigned this lab, or to carry on in another browser or computer by importing it there.</p></section>`)
+        <p>Everything you do is saved in this browser. Export it as <code>progress.json</code> and send it to whoever assigned this lab.</p></section>`)
     );
     const card = el(`<section class="ex progress-card"><div class="ex-body">
         <label class="field"><span>Your name</span><input type="text" id="learnerName" maxlength="80" placeholder="So the person reviewing knows whose file it is" autocomplete="name"></label>
         <p class="summary">${summaryLine(mine)}</p>
         <div class="btn-row">
           <button class="btn primary" id="exportBtn">Export progress.json</button>
-          <button class="btn" id="importBtn">Import progress.json…</button>
-          <input type="file" id="importFile" accept=".json,application/json" hidden>
         </div>
         <div class="feedback" id="progressMsg" hidden></div>
       </div></section>`);
@@ -1207,33 +1207,15 @@
       say('✓ Saved progress.json to your downloads. Send that file to whoever assigned the lab.', true);
     });
 
-    const fileIn = $('#importFile', card);
-    $('#importBtn', card).addEventListener('click', () => fileIn.click());
-    fileIn.addEventListener('change', () => {
-      const f = fileIn.files[0];
-      fileIn.value = '';
-      if (!f) return;
-      readJsonFile(f)
-        .then((data) => {
-          LAB.validateExport(data);
-          const who = data.learner ? ` from ${data.learner}` : '';
-          if (!confirm(`Replace the progress in this browser with ${f.name}${who} (${(data.summary || {}).solved || 0} solved)? Your current progress and drafts will be overwritten.`))
-            return;
-          store.importData(data);
-          updateProgress();
-          route();
-          say(`✓ Imported ${f.name}.`, true);
-        })
-        .catch((e) => say('✗ ' + e.message, false));
-    });
-
     main.appendChild(el(`<h2 class="practice-title">Your exercises</h2>`));
     main.appendChild(el(`<div class="report-wrap">${reportTable(mine)}</div>`));
+  }
 
-    // Read-only view of someone else's file: never touches this browser's progress.
+  // #/review, linked from nowhere: shows a progress.json someone sent. Read-only, never touches this browser's progress.
+  function renderReview(main) {
     const review = el(`<section class="howto">
-        <h2>Review someone's progress</h2>
-        <p>Assigned this lab to someone? Open the <code>progress.json</code> they sent you to see what they solved and how many attempts each exercise took. This only displays the file; it doesn't change your own progress.</p>
+        <h2>Review a progress file</h2>
+        <p>Open a <code>progress.json</code> to see what was solved and how many attempts each exercise took.</p>
         <div class="btn-row"><button class="btn" id="reviewBtn">Open a progress.json…</button><input type="file" id="reviewFile" accept=".json,application/json" hidden></div>
         <div class="feedback" id="reviewMsg" hidden></div>
         <div id="reviewOut"></div>

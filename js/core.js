@@ -598,7 +598,7 @@
       state.theme = t;
       save();
     },
-    /* progress.json: a readable report plus everything needed to restore it */
+    /* progress.json: what was solved, attempts per exercise, and code drafts */
     exportData() {
       const exercises = {};
       let solved = 0,
@@ -634,26 +634,6 @@
         exercises,
         drafts,
       };
-    },
-    // Throws with a readable message if the file isn't a progress export.
-    importData(data) {
-      LAB.validateExport(data);
-      const next = Object.assign(blank(), { theme: state.theme, name: data.learner || '' });
-      Object.entries(data.exercises).forEach(([id, e]) => {
-        if (!LAB.exercises[id] || !e) return;
-        const a = Math.max(0, Math.floor(Number(e.attempts) || 0));
-        if (a) next.attempts[id] = a;
-        if (e.solved) {
-          const t = Date.parse(e.solvedAt);
-          next.done[id] = isNaN(t) ? Date.now() : t;
-          next.solvedOn[id] = Math.floor(Number(e.solvedOnAttempt)) || a || 1;
-        }
-      });
-      Object.entries(data.drafts || {}).forEach(([id, text]) => {
-        if (LAB.exercises[id] && typeof text === 'string') next.drafts[id] = text;
-      });
-      state = next;
-      save();
     },
   };
   LAB.validateExport = function (data) {

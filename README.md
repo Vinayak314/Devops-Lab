@@ -22,9 +22,6 @@ Each learner's progress is saved in their own browser (localStorage). To hand in
 
 1. They open **My progress** (the ⇅ button at the top, or the sidebar), enter their name, and click **Export progress.json**.
 2. They send you that file.
-3. You open **My progress → Review someone's progress** and pick their file. This only shows it; your own progress isn't touched.
-
-Learners can also use **Import progress.json** to carry on in another browser or computer.
 
 ### What progress.json contains
 
@@ -59,8 +56,8 @@ The file is plain JSON that the learner could edit, so treat it as a progress re
 
 - `index.html`: the page
 - `css/style.css`: styles (light and dark)
-- `js/core.js`: parsers, the checker engine, progress storage, export and import
-- `js/ui.js`: rendering, the editor, previews, the playground and the progress page
+- `js/core.js`: parsers, the checker engine, progress storage and export
+- `js/ui.js`: rendering, the editor, previews, the playground and the progress pages
 - `js/content-*.js`: lessons and exercises, one file per module. To add your own exercise, copy an existing one.
 - `vendor/js-yaml.min.js`: the YAML parser (js-yaml 4.1.1, MIT licence in `vendor/js-yaml.LICENSE`)
 

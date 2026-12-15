@@ -160,7 +160,7 @@
         <ul>
           <li>Go in order. Each module assumes the one before it. The shell comes first because every tool is driven from it (and pipeline <code>run:</code> steps are shell scripts), then YAML, because every config file after that is written in it.</li>
           <li>In the editor: <kbd>Tab</kbd> inserts 2 spaces (YAML forbids tab characters), <kbd>Enter</kbd> keeps your indentation, and <kbd>Ctrl</kbd>+<kbd>Enter</kbd> runs the checks. Press <kbd>Esc</kbd> before <kbd>Tab</kbd> to move focus out of the editor.</li>
-          <li>Each check that fails tells you <em>why</em>. Try hints before looking at the solution.</li>
+          <li>Each check that fails tells you <em>why</em>. Use the hints if you get stuck.</li>
           <li>The previews next to the editor show what a tool would "see": a script lint, parsed JSON, or a pipeline graph with an event simulator.</li>
           <li>Your progress and drafts are saved in this browser only. To hand in your work or move to another computer, open <a href="#/progress">My progress</a> and export <code>progress.json</code>.</li>
         </ul>
@@ -281,7 +281,6 @@
       <div class="btn-row" style="margin-top:8px">
         <button class="btn primary run">Run</button>
         <button class="btn hint">Hint</button>
-        <button class="btn sol">Show answer</button>
       </div>
       <div class="feedback" hidden></div>
       <div class="term-out" hidden></div>`;
@@ -312,11 +311,6 @@
       fb.className = 'feedback';
       fb.innerHTML = `💡 ${ex.hint}`;
     });
-    $('.sol', body).addEventListener('click', () => {
-      fb.hidden = false;
-      fb.className = 'feedback';
-      fb.innerHTML = `Answer: <code>${esc(H.arr(ex.solution)[0])}</code>`;
-    });
     return card;
   }
 
@@ -335,7 +329,6 @@
           <div class="panel"><div class="panel-title"><span>Checks</span><span class="check-sum"></span></div><div class="panel-body"><ul class="checks"></ul></div></div>
           <div class="hint-box" hidden></div>
           <div class="panel preview-panel" ${ex.preview ? '' : 'hidden'}><div class="panel-title"><span>${previewTitle(ex.preview)}</span></div><div class="panel-body preview"></div></div>
-          <div class="panel solution-box" hidden><div class="panel-title"><span>Solution</span></div><div class="panel-body"></div></div>
         </div>
       </div>`;
 
@@ -346,7 +339,6 @@
       <button class="btn primary check">Check</button>
       <button class="btn hint">Hint</button>
       <button class="btn reset">Reset</button>
-      <button class="btn sol">Solution</button>
       <span class="shortcut"><kbd>Ctrl</kbd>+<kbd>Enter</kbd> to check</span>
     </div>`);
     $('.editor-wrap', body).appendChild(btns);
@@ -386,7 +378,7 @@
         verdict.textContent = `Syntax error${pe.line ? ` on line ${pe.line}` : ''}: ${pe.message}`;
       } else if (res.passed) {
         verdict.className = 'verdict ok';
-        verdict.textContent = '✓ All checks pass. Nice work!';
+        verdict.innerHTML = '✓ All checks pass. Nice work!' + (ex.explain ? `<p class="explain">${ex.explain}</p>` : '');
         // A live re-check (while typing after a Check) that first passes is the solving attempt.
         if (!final && !store.isDone(ex.id)) countAttempt(ex, card);
         markDone(ex, card);
@@ -431,23 +423,6 @@
       verdict.hidden = true;
       pendingChecks();
       updatePreview();
-    });
-    $('.sol', btns).addEventListener('click', () => {
-      const box = $('.solution-box', body);
-      if (!box.hidden) {
-        box.hidden = true;
-        return;
-      }
-      $('.panel-body', box).innerHTML = `<pre class="code"><code>${esc(ex.solution)}</code></pre>
-        <div class="btn-row" style="margin-top:8px"><button class="btn use">Copy into editor</button></div>
-        ${ex.explain ? `<p class="explain">${ex.explain}</p>` : ''}`;
-      $('.use', box).addEventListener('click', () => {
-        if (!confirm('Replace your editor content with the solution?')) return;
-        editor.set(ex.solution);
-        store.setDraft(ex.id, ex.solution);
-        updatePreview();
-      });
-      box.hidden = false;
     });
 
     pendingChecks();

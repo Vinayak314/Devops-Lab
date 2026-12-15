@@ -224,6 +224,7 @@ pre.code[data-lang]::before {
 .verdict { padding: 10px 12px; border-radius: 8px; font-weight: 600; font-size: .92rem; }
 .verdict.ok { background: var(--ok-soft); color: var(--ok); }
 .verdict.bad { background: var(--bad-soft); color: var(--bad); }
+.verdict .explain { font-weight: 400; color: var(--text); margin: 6px 0 0; }
 .parse-error { background: var(--bad-soft); color: var(--bad); padding: 10px 12px; border-radius: 8px; font: .82rem/1.5 var(--mono); white-space: pre-wrap; }
 .hint-box { background: var(--warn-soft); border-left: 4px solid var(--warn); padding: 8px 12px; border-radius: 0 8px 8px 0; font-size: .9rem; }
 .solution-box pre.code { margin: 0; }

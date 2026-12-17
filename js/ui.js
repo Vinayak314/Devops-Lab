@@ -131,7 +131,7 @@
     main.appendChild(
       el(`<section class="hero">
         <h1>DevOps Lab</h1>
-        <p>A hands-on course that runs entirely in your browser, offline. It takes you from your first terminal commands to Bash scripts, YAML and GitHub Actions pipelines.</p>
+        <p>A hands-on course that runs entirely in your browser, offline. It takes you from your first terminal commands to Bash scripts, YAML, GitHub Actions pipelines, Dockerfiles and Compose stacks.</p>
         <p>Every lesson has short theory, then exercises that are checked instantly: quizzes, terminal commands, and real config files that you write in an editor.</p>
         <div class="btn-row" style="margin-top:14px">
           <a class="btn primary" href="${lessonHref(first)}">Start at lesson 1.1</a>
@@ -161,7 +161,7 @@
           <li>Go in order. Each module assumes the one before it. The shell comes first because every tool is driven from it (and pipeline <code>run:</code> steps are shell scripts), then YAML, because every config file after that is written in it.</li>
           <li>In the editor: <kbd>Tab</kbd> inserts 2 spaces (YAML forbids tab characters), <kbd>Enter</kbd> keeps your indentation, and <kbd>Ctrl</kbd>+<kbd>Enter</kbd> runs the checks. Press <kbd>Esc</kbd> before <kbd>Tab</kbd> to move focus out of the editor.</li>
           <li>Each check that fails tells you <em>why</em>. Use the hints if you get stuck.</li>
-          <li>The previews next to the editor show what a tool would "see": a script lint, parsed JSON, or a pipeline graph with an event simulator.</li>
+          <li>The previews next to the editor show what a tool would "see": a script lint, parsed JSON, a pipeline graph with an event simulator, Dockerfile build steps, or a Compose start-up order.</li>
           <li>Your progress and drafts are saved in this browser only. To hand in your work or move to another computer, open <a href="#/progress">My progress</a> and export <code>progress.json</code>.</li>
         </ul>
         <p class="btn-row"><a class="btn" href="#/progress">My progress</a><button class="btn" id="resetAll">Reset all progress</button></p>

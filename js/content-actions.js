@@ -42,7 +42,7 @@ ${C('text', `
   <tr><td><strong>Action</strong></td><td>A reusable building block, like <code>actions/checkout@v4</code> (clone the repo) or <code>actions/setup-node@v4</code></td></tr>
   <tr><td><strong>Runner</strong></td><td>The machine that runs a job. <em>GitHub-hosted</em> (<code>ubuntu-latest</code>, <code>windows-latest</code>, <code>macos-latest</code>) or <em>self-hosted</em> (your own server).</td></tr>
 </table>
-<div class="callout tip"><p>Each job starts on a <strong>brand-new</strong> machine with nothing on it, not even your code. That's why almost every job begins with <code>actions/checkout</code>. Files don't carry over from one job to another unless you pass them explicitly (artifacts, lesson 4.4).</p></div>
+<div class="callout tip"><p>Each job starts on a <strong>brand-new</strong> machine with nothing on it, not even your code. That's why almost every job begins with <code>actions/checkout</code>. Files don't carry over from one job to another unless you pass them explicitly (artifacts, lesson 3.4).</p></div>
 `,
         exercises: [
           {
@@ -567,7 +567,7 @@ ${C('yaml', `
       push: \${{ github.event_name == 'push' }}     # PRs build (to test) but don't push
       tags: ghcr.io/\${{ github.repository }}:\${{ github.sha }}
 `)}
-<div class="callout tip"><p><strong>Tag images with the git commit SHA.</strong> <code>latest</code> tells you nothing. A SHA tag tells you exactly which code is running, and it's the key to "build once, deploy everywhere" (lesson 4.7).</p></div>
+<div class="callout tip"><p><strong>Tag images with the git commit SHA.</strong> <code>latest</code> tells you nothing. A SHA tag tells you exactly which code is running, and it's the key to "build once, deploy everywhere" (lesson 3.7).</p></div>
 `,
         exercises: [
           {

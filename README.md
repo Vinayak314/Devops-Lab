@@ -1,6 +1,6 @@
 # DevOps Lab
 
-A self-contained practice site for learning the **shell & Bash scripting**, **YAML** and **CI/CD with GitHub Actions**: 3 modules, 18 lessons and 63 auto-checked exercises. It runs entirely in the browser, with no backend.
+A self-contained practice site for learning the **shell & Bash scripting**, **YAML**, **CI/CD with GitHub Actions** and **Docker & Docker Compose**: 4 modules, 24 lessons and 88 auto-checked exercises. It runs entirely in the browser, with no backend.
 
 ## Deploy on GitHub Pages
 
@@ -31,7 +31,7 @@ Each learner's progress is saved in their own browser (localStorage). To hand in
   "format": 1,
   "learner": "Their name",
   "exportedAt": "2026-12-15T14:27:02.727Z",
-  "summary": { "solved": 12, "total": 63, "attempts": 30 },
+  "summary": { "solved": 12, "total": 88, "attempts": 30 },
   "exercises": {
     "gh-first": {
       "module": "CI/CD with GitHub Actions",
@@ -61,6 +61,6 @@ The file is plain JSON that the learner could edit, so treat it as a progress re
 - `js/content-*.js`: lessons and exercises, one file per module. To add your own exercise, copy an existing one.
 - `vendor/js-yaml.min.js`: the YAML parser (js-yaml 4.1.1, MIT licence in `vendor/js-yaml.LICENSE`)
 
-The Docker and Kubernetes modules from the full `devops-lab` are left out. To bring one back, copy its `js/content-*.js` file here and add its `<script>` tag to `index.html` before `js/ui.js`. Their checkers and previews are still in `core.js` and `ui.js`.
+The Kubernetes module from the full `devops-lab` is left out. To bring it back, copy its `js/content-k8s.js` file here and add its `<script>` tag to `index.html` after `js/content-docker.js` and before `js/ui.js` (appending keeps the existing module numbers and progress intact). Its checkers and previews are still in `core.js` and `ui.js`.
 
 To verify that every exercise's solution passes its own checks, open the browser console and run `LAB.selfTest()`. The result should list no problems.
